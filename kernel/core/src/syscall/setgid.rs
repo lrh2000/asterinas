@@ -7,8 +7,8 @@ use crate::{
 };
 
 pub(super) fn sys_setgid(gid: i32, ctx: &Context) -> Result<SyscallReturn> {
-    if gid < 0 {
-        return Err(errno!(EINVAL, "GIDs cannot be negative"));
+    if gid == -1 {
+        return Err(errno!(EINVAL, "the GID is invalid"));
     }
 
     let gid = Gid::new(gid.cast_unsigned());

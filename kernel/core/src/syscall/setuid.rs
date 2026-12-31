@@ -7,8 +7,8 @@ use crate::{
 };
 
 pub(super) fn sys_setuid(uid: i32, ctx: &Context) -> Result<SyscallReturn> {
-    if uid < 0 {
-        return Err(errno!(EINVAL, "UIDs cannot be negative"));
+    if uid == -1 {
+        return Err(errno!(EINVAL, "the UID is invalid"));
     }
 
     let uid = Uid::new(uid.cast_unsigned());

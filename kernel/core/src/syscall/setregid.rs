@@ -7,13 +7,13 @@ use crate::{
 };
 
 pub(super) fn sys_setregid(rgid: i32, egid: i32, ctx: &Context) -> Result<SyscallReturn> {
-    let rgid = if rgid >= 0 {
+    let rgid = if rgid != -1 {
         Some(Gid::new(rgid.cast_unsigned()))
     } else {
         None
     };
 
-    let egid = if egid >= 0 {
+    let egid = if egid != -1 {
         Some(Gid::new(egid.cast_unsigned()))
     } else {
         None
